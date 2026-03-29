@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criador de Amigurumis — Transforme Fotos em Receitas de Crochê</title>
+  <meta name="description" content="Transforme qualquer imagem em um modelo 3D proporcional e receba automaticamente uma receita de amigurumi completa e matematicamente precisa." />
+  <meta name="keywords" content="amigurumi, crochê, receita, padrão, gerador, 3D, artesanato, SaaS, criador" />
+  <meta name="author" content="Criador de Amigurumis" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Criador de Amigurumis — Gerador de Receitas" />
+  <meta property="og:description" content="Transforme fotos em receitas de amigurumi precisas com modelo 3D interativo." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/index.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="site-header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🧶</span>
+          <h1>Criador de Amigurumis</h1>
+        </div>
+        <p class="tagline">Transforme fotos em receitas de amigurumi com precisão matemática</p>
+        <div class="header-badges">
+          <span class="header-badge">✨ IA Generativa 3D</span>
+          <span class="header-badge">📐 Cálculo Preciso</span>
+          <span class="header-badge">🧶 Receita Completa</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Steps (2 steps) -->
+    <nav id="progress-bar">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="steps">
+        <button class="step active" data-step="1" id="step-btn-1">
+          <span class="step-number">1</span>
+          <span class="step-label">Upload</span>
+        </button>
+        <button class="step" data-step="2" id="step-btn-2">
+          <span class="step-number">2</span>
+          <span class="step-label">Modelo & Receita</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- ═══ Step 1: Upload ═══ -->
+      <section class="step-panel active" id="panel-upload">
+        <div class="panel-inner">
+          <h2>📸 Envie sua Imagem</h2>
+          <p class="panel-desc">Faça upload de uma imagem do personagem, objeto ou criatura que você gostaria de transformar em amigurumi.</p>
+
+          <!-- API Key Section -->
+          <div class="api-key-section" id="api-key-section">
+            <div class="api-key-header" id="api-key-toggle">
+              <span>🔑 Chave Tripo3D <span class="api-badge" id="api-badge">Opcional</span></span>
+              <span class="api-toggle-arrow" id="api-toggle-arrow">▼</span>
+            </div>
+            <div class="api-key-body" id="api-key-body">
+              <p class="api-key-desc">
+                Para gerar um <strong>modelo 3D realista</strong> com texturas usando IA, insira sua chave da
+                <a href="https://platform.tripo3d.ai" target="_blank" rel="noopener">Tripo3D</a> (gratuita — 300 créditos/mês).
+                Sem a chave, usaremos um modelo 3D simplificado.
+              </p>
+              <div class="api-key-input-group">
+                <input type="password" id="api-key-input" class="api-key-input"
+                  placeholder="tsk_XXXXXXXXXXXXXXXXX..." autocomplete="off" />
+                <button id="api-key-save" class="api-key-save-btn">Salvar</button>
+              </div>
+              <div class="api-key-status" id="api-key-status"></div>
+            </div>
+          </div>
+
+          <div id="drop-zone" class="drop-zone">
+            <div class="drop-zone-content">
+              <div class="drop-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <p class="drop-text">Arraste & solte sua imagem aqui</p>
+              <p class="drop-subtext">ou</p>
+              <label class="upload-btn" for="file-input">
+                Escolher Arquivo
+                <input type="file" id="file-input" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml,image/gif,image/bmp" hidden />
+              </label>
+              <p class="drop-formats">PNG, JPG, WEBP, SVG, GIF, BMP</p>
+            </div>
+          </div>
+          <div id="image-preview-container" class="image-preview-container hidden">
+            <div class="preview-card">
+              <img id="image-preview" alt="Preview da imagem" />
+              <div class="preview-info">
+                <span id="image-name" class="image-name"></span>
+                <span id="image-size" class="image-size"></span>
+              </div>
+              <button id="remove-image" class="remove-btn" title="Remover imagem">✕</button>
+            </div>
+            <div id="color-palette" class="color-palette">
+              <h3>🎨 Cores Detectadas</h3>
+              <div id="palette-swatches" class="palette-swatches"></div>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-to-step2" class="btn-primary" disabled>
+              Gerar Modelo 3D & Receita
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Step 2: Unified Model + Recipe ═══ -->
+      <section class="step-panel" id="panel-workspace">
+        <div class="workspace-layout">
+          <!-- LEFT: 3D Model + Controls -->
+          <div class="workspace-left">
+            <div class="panel-inner panel-3d-clean">
+              <div class="panel-3d-header">
+                <h2>🧸 Modelo 3D</h2>
+                <!-- Reference image floating card -->
+                <div class="reference-image-card" id="reference-card">
+                  <img id="reference-img" alt="Imagem de referência" />
+                  <span class="reference-label">Referência</span>
+                </div>
+              </div>
+
+              <div id="three-container" class="three-container">
+                <canvas id="three-canvas"></canvas>
+                <div id="three-loading" class="three-loading">
+                  <div class="spinner"></div>
+                  <p id="three-loading-text">Gerando modelo 3D...</p>
+                  <div class="progress-bar-mini" id="tripo-progress-bar">
+                    <div class="progress-bar-fill" id="tripo-progress-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="model-info-bar">
+                <span id="model-height-display">Altura: ~20cm</span>
+                <span id="model-width-display">Largura: ~12cm</span>
+                <span id="model-mode-display">Modo: --</span>
+              </div>
+            </div>
+
+            <!-- Dimension Controls -->
+            <div class="panel-inner panel-controls">
+              <div id="dimension-controls-container"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="panel-actions">
+              <button id="btn-back-to-1" class="btn-secondary">
+                <span class="btn-arrow">←</span> Nova Imagem
+              </button>
+              <button id="btn-copy-recipe" class="btn-primary">
+                📋 Copiar Receita
+              </button>
+              <button id="btn-print-recipe" class="btn-secondary">
+                🖨️ Imprimir
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT: Recipe -->
+          <div class="workspace-right">
+            <div class="panel-inner panel-recipe-wrap">
+              <div class="recipe-panel-header">
+                <h2>📝 Receita de Amigurumi</h2>
+                <p class="panel-desc">Receita completa, matematicamente precisa, atualizada em tempo real.</p>
+              </div>
+              <div id="recipe-container" class="recipe-container">
+                <div id="recipe-loading" class="recipe-loading">
+                  <div class="spinner"></div>
+                  <p>Calculando receita...</p>
+                </div>
+                <div id="recipe-content" class="recipe-content hidden"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="site-footer">
+      <div class="footer-content">
+        <p>Feito com 💗 por Fer — <strong>Criador de Amigurumis</strong> © 2026</p>
+        <p class="footer-sub">Receitas geradas automaticamente com precisão matemática</p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

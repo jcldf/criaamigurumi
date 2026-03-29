@@ -1,0 +1,18 @@
+{
+  "name": "criador-de-amigurumis",
+  "version": "2.0.0",
+  "description": "Criador de Amigurumis — Transforme fotos em receitas de amigurumi com precisão matemática",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["amigurumi", "crochet", "pattern-generator", "3d-model", "saas"],
+  "author": "Fer",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.183.2",
+    "vite": "^8.0.1"
+  }
+}
